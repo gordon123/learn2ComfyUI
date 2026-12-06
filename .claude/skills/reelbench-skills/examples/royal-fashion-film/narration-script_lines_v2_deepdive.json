@@ -32,7 +32,8 @@
       "keyframe_source": "title card (ไม่ใช่ keyframe)",
       "prompt_excerpt": null,
       "pip_window_sec": null,
-      "screen_cue": "Title card เต็มจอ 16:9 ก่อนเข้าพาร์ท 1"
+      "screen_cue": "Title card เต็มจอ 16:9 ก่อนเข้าพาร์ท 1",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P1-INTRO",
@@ -52,7 +53,8 @@
       "keyframe_source": "section card",
       "prompt_excerpt": null,
       "pip_window_sec": null,
-      "screen_cue": "Section card: 'Part 1 — Studio, poses 1-5'"
+      "screen_cue": "Section card: 'Part 1 — Studio, poses 1-5'",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P1-01",
@@ -77,7 +79,8 @@
         0.3,
         3.5
       ],
-      "screen_cue": "keyframe + prompt-card [Shot 1]; วงกลมแดงไฮไลต์รองเท้าแตะที่เท้า"
+      "screen_cue": "keyframe + prompt-card [Shot 1]; วงกลมแดงไฮไลต์รองเท้าแตะที่เท้า",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P1-02",
@@ -101,7 +104,8 @@
         3.7,
         5.8
       ],
-      "screen_cue": "keyframe + prompt-card [Shot 2]"
+      "screen_cue": "keyframe + prompt-card [Shot 2]",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P1-03",
@@ -126,7 +130,8 @@
         5.8,
         9.3
       ],
-      "screen_cue": "keyframe + prompt-card [Shot 3]; วงกลมแดงไฮไลต์ชุดสั้น+ส้นสูง"
+      "screen_cue": "keyframe + prompt-card [Shot 3]; วงกลมแดงไฮไลต์ชุดสั้น+ส้นสูง",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P1-04",
@@ -151,7 +156,8 @@
         9.3,
         11.8
       ],
-      "screen_cue": "keyframe + prompt-card [Shot 4]"
+      "screen_cue": "keyframe + prompt-card [Shot 4]",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P1-05",
@@ -176,7 +182,8 @@
         11.8,
         15.083
       ],
-      "screen_cue": "keyframe + prompt-card [Shot 5]"
+      "screen_cue": "keyframe + prompt-card [Shot 5]",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P2-INTRO",
@@ -196,7 +203,8 @@
       "keyframe_source": "section card",
       "prompt_excerpt": null,
       "pip_window_sec": null,
-      "screen_cue": "Section card: 'Part 2 — Studio, poses 6-10'"
+      "screen_cue": "Section card: 'Part 2 — Studio, poses 6-10'",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P2-01",
@@ -220,7 +228,8 @@
         0.3,
         2.5
       ],
-      "screen_cue": "keyframe + prompt-card [Shot 1]"
+      "screen_cue": "keyframe + prompt-card [Shot 1]",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P2-02",
@@ -245,7 +254,8 @@
         2.5,
         5.5
       ],
-      "screen_cue": "keyframe + prompt-card [Shot 2]; วงกลมไฮไลต์สไบที่ไขว้กัน"
+      "screen_cue": "keyframe + prompt-card [Shot 2]; วงกลมไฮไลต์สไบที่ไขว้กัน",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P2-03",
@@ -269,7 +279,8 @@
         5.5,
         7.5
       ],
-      "screen_cue": "keyframe + prompt-card [Shot 3]; แถบเทียบเวลา สคริปต์ vs จริง"
+      "screen_cue": "keyframe + prompt-card [Shot 3]; แถบเทียบเวลา สคริปต์ vs จริง",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P2-04",
@@ -294,7 +305,8 @@
         7.5,
         10.5
       ],
-      "screen_cue": "keyframe + prompt-card [Shot 4]; วงกลมไฮไลต์รองเท้าทอง"
+      "screen_cue": "keyframe + prompt-card [Shot 4]; วงกลมไฮไลต์รองเท้าทอง",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P2-05",
@@ -318,7 +330,8 @@
         10.5,
         15.083
       ],
-      "screen_cue": "keyframe + prompt-card [Shot 5]; ไฮไลต์คำว่า 'monumental full-body hero shot' เทียบกับเฟรมจริงที่ได้แค่ครึ่งอก"
+      "screen_cue": "keyframe + prompt-card [Shot 5]; ไฮไลต์คำว่า 'monumental full-body hero shot' เทียบกับเฟรมจริงที่ได้แค่ครึ่งอก",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P3-INTRO",
@@ -339,7 +352,8 @@
       "keyframe_source": "section card",
       "prompt_excerpt": null,
       "pip_window_sec": null,
-      "screen_cue": "Section card: 'Part 3 — Palace, poses 1-5 (the drift case)'"
+      "screen_cue": "Section card: 'Part 3 — Palace, poses 1-5 (the drift case)'",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P3-01",
@@ -363,7 +377,8 @@
         0.3,
         3.5
       ],
-      "screen_cue": "keyframe + prompt-card [Shot 1]; ไฮไลต์ประโยค 'graphically matches the reflection-and-flash ending' เทียบกับเฟรมจริงที่ไม่ตรง"
+      "screen_cue": "keyframe + prompt-card [Shot 1]; ไฮไลต์ประโยค 'graphically matches the reflection-and-flash ending' เทียบกับเฟรมจริงที่ไม่ตรง",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P3-02",
@@ -388,7 +403,8 @@
         3.5,
         6.0
       ],
-      "screen_cue": "keyframe + prompt-card [Shot 2]"
+      "screen_cue": "keyframe + prompt-card [Shot 2]",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P3-03",
@@ -413,7 +429,8 @@
         6.0,
         9.0
       ],
-      "screen_cue": "keyframe + prompt-card [Shot 3]; แถบเวลาแดงโชว์ scene-change score ใกล้ 0 ที่ 9.0s/11.5s"
+      "screen_cue": "keyframe + prompt-card [Shot 3]; แถบเวลาแดงโชว์ scene-change score ใกล้ 0 ที่ 9.0s/11.5s",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P3-04",
@@ -437,7 +454,8 @@
         9.0,
         13.0
       ],
-      "screen_cue": "โชว์ prompt-card เต็มๆ คู่กับเฟรมจริงที่ไม่มีท่านี้เลย — ใช้ label 'MISSING' แทนรูป"
+      "screen_cue": "โชว์ prompt-card เต็มๆ คู่กับเฟรมจริงที่ไม่มีท่านี้เลย — ใช้ label 'MISSING' แทนรูป",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P3-05",
@@ -461,7 +479,8 @@
         13.0,
         15.083
       ],
-      "screen_cue": "keyframe + prompt-card [Shot 5]; แถบเทียบ 3.5s สคริปต์ vs ~1s จริง"
+      "screen_cue": "keyframe + prompt-card [Shot 5]; แถบเทียบ 3.5s สคริปต์ vs ~1s จริง",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P3-ROOTCAUSE",
@@ -482,7 +501,8 @@
       "keyframe_source": "diagram (ไม่ใช่ keyframe) — ลูกศรจาก Pose 3 ไปขโมยเวลา Pose 4/5",
       "prompt_excerpt": null,
       "pip_window_sec": null,
-      "screen_cue": "แผนภาพอธิบาย timeline Pose 3→4→5 ของพาร์ท 3 พร้อมอ้างอิง references/multi-pose-fashion-sequence.md #1"
+      "screen_cue": "แผนภาพอธิบาย timeline Pose 3→4→5 ของพาร์ท 3 พร้อมอ้างอิง references/multi-pose-fashion-sequence.md #1",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P4-INTRO",
@@ -502,7 +522,8 @@
       "keyframe_source": "section card",
       "prompt_excerpt": null,
       "pip_window_sec": null,
-      "screen_cue": "Section card: 'Part 4 — Palace, poses 6-10'"
+      "screen_cue": "Section card: 'Part 4 — Palace, poses 6-10'",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P4-01",
@@ -526,7 +547,8 @@
         0.3,
         2.5
       ],
-      "screen_cue": "keyframe + prompt-card [Shot 1]"
+      "screen_cue": "keyframe + prompt-card [Shot 1]",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P4-02",
@@ -549,7 +571,8 @@
         2.5,
         5.5
       ],
-      "screen_cue": "keyframe + prompt-card [Shot 2]"
+      "screen_cue": "keyframe + prompt-card [Shot 2]",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P4-03",
@@ -572,7 +595,8 @@
         5.5,
         7.5
       ],
-      "screen_cue": "keyframe + prompt-card [Shot 3]"
+      "screen_cue": "keyframe + prompt-card [Shot 3]",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P4-04",
@@ -595,7 +619,8 @@
         7.5,
         10.5
       ],
-      "screen_cue": "keyframe + prompt-card [Shot 4]"
+      "screen_cue": "keyframe + prompt-card [Shot 4]",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "P4-05",
@@ -619,7 +644,8 @@
         10.5,
         15.083
       ],
-      "screen_cue": "keyframe + prompt-card [Shot 5]; ขยายใหญ่สุดในทั้งวิดีโอ (hero frame)"
+      "screen_cue": "keyframe + prompt-card [Shot 5]; ขยายใหญ่สุดในทั้งวิดีโอ (hero frame)",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     },
     {
       "id": "O01",
@@ -640,7 +666,8 @@
       "keyframe_source": "end card",
       "prompt_excerpt": null,
       "pip_window_sec": null,
-      "screen_cue": "End card สรุปตารางคะแนน 4 พาร์ท (เหมือนตาราง verdict summary ในรายงาน)"
+      "screen_cue": "End card สรุปตารางคะแนน 4 พาร์ท (เหมือนตาราง verdict summary ในรายงาน)",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 26 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน"
     }
   ],
   "chars_total": 4353,
@@ -659,9 +686,9 @@
     "note": "ยังไม่เจนเสียงจริง — นี่คือ v2 ของสคริปต์ (deep-dive) แทนที่ v1 (60s recap) ตามที่ขอ"
   },
   "duration_measured": {
-    "speech_sec": null,
-    "lines": null,
-    "note": "ยังไม่มีการเจนเสียง จึงยังไม่มีค่าที่วัดจริง"
+    "speech_sec_total": 367.28,
+    "lines": 27,
+    "note": "วัดจาก ffprobe ของไฟล์เสียงจริง (1 job รวม, model elevenlabs_v4, voice mook2) — ยังไม่เคยฟังเสียงจริงด้วยหู รอเจ้าของฟังรีวิวก่อนไปขั้นประกอบคลิป ตาม S2.5 Review Gate — ใกล้เคียงกับค่าประเมิน (363s) มาก ห่างกันแค่ ~1%"
   },
   "not_checked": [
     "sec ทุกบรรทัดเป็นค่าประเมินจาก cps เท่านั้น ยังไม่ได้เจน/ฟังเสียงจริง",
@@ -671,5 +698,12 @@
     "ยังไม่ได้อ่าน narrator_poses.md, prompts_42_v2.txt, youtube_metadata_v1.md, build_cut.py, tools/gen_timeline.py, remotion/src/Layout4.tsx, Layout5.tsx, Thumbs.tsx, และ CLAUDE.md ของ artcraft_stack_design",
     "emotion tag ใช้ชุดที่ยืนยันกับ ElevenLabs official doc แล้ว (ดู skill elevenlabs-audio-tags) แต่ [thoughtful] มาจาก enhancer-prompt 'Directions' list ไม่ใช่ลิสต์หลัก voice-related ของ v4 — ควรทดสอบเสียงจริงก่อนใช้งานจริง",
     "ไม่มีคลิปอ้างอิง iimate24 ให้ดูสไตล์ตัดต่อ (เจ้าของยืนยันแล้วว่าไม่มี) จึงออกแบบ layout เองจากหลักการ recap/QA video ทั่วไป"
-  ]
+  ],
+  "combined_audio": {
+    "job_id": "02521bc8-d73a-41b0-a91b-4afaa3b87c4c",
+    "model": "elevenlabs_v4",
+    "file": "deepdive_audio_full.mp3 (1 ไฟล์ต่อเนื่อง รวมทั้ง 27 turn)",
+    "sec_measured": 367.281633,
+    "note": "วัดจาก ffprobe จริง"
+  }
 }
