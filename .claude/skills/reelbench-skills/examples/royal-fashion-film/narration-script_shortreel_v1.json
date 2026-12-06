@@ -22,7 +22,10 @@
       "keyframe_source": "title card + flash-cut เฟรมไฮไลต์ 3 ภาพสลับไว (P1-03 / P3-04 / P4-05)",
       "prompt_excerpt_short": null,
       "pip_window_sec": null,
-      "screen_cue": "Teaser ไม่เฉลยคำตอบ — ตัดเร็ว 0.3s/เฟรม กระตุ้นความอยากรู้"
+      "screen_cue": "Teaser ไม่เฉลยคำตอบ — ตัดเร็ว 0.3s/เฟรม กระตุ้นความอยากรู้",
+      "voice_job_id": "0c657f3c-27aa-42c3-ab5c-e1223541acdf",
+      "voice_status": "เจนแล้วด้วย text2speech_v2 variant elevenlabs — วัดความยาวจริงด้วย ffprobe แล้ว แต่ผม (Claude) ยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน",
+      "sec_measured": 5.33
     },
     {
       "id": "S-01",
@@ -44,7 +47,10 @@
         5.8,
         9.3
       ],
-      "screen_cue": "keyframe เต็มจอ + วงกลมแดงไฮไลต์ชุด/รองเท้า + keyword card ลอย 'IDENTITY DRIFT'"
+      "screen_cue": "keyframe เต็มจอ + วงกลมแดงไฮไลต์ชุด/รองเท้า + keyword card ลอย 'IDENTITY DRIFT'",
+      "voice_job_id": "a2d01de3-7bb1-45ca-a523-ed6a8a7a6308",
+      "voice_status": "เจนแล้วด้วย text2speech_v2 variant elevenlabs — วัดความยาวจริงด้วย ffprobe แล้ว แต่ผม (Claude) ยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน",
+      "sec_measured": 8.2
     },
     {
       "id": "S-02",
@@ -66,7 +72,10 @@
         6.0,
         13.0
       ],
-      "screen_cue": "เฟรม 'ค้าง' (P3-03) ตัดฮาร์ดคัทไปจอดำ+ตัวหนังสือ 'MISSING' (แทนท่า P3-04 ที่ไม่มีให้โชว์)"
+      "screen_cue": "เฟรม 'ค้าง' (P3-03) ตัดฮาร์ดคัทไปจอดำ+ตัวหนังสือ 'MISSING' (แทนท่า P3-04 ที่ไม่มีให้โชว์)",
+      "voice_job_id": "92a473dd-eba0-4153-ba85-5952068436a7",
+      "voice_status": "เจนแล้วด้วย text2speech_v2 variant elevenlabs — วัดความยาวจริงด้วย ffprobe แล้ว แต่ผม (Claude) ยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน",
+      "sec_measured": 10.61
     },
     {
       "id": "S-03",
@@ -87,7 +96,10 @@
         13.0,
         15.083
       ],
-      "screen_cue": "แถบตัวเลขเทียบ '3.5s scripted' vs '~1s actual' โชว์ชัดบนจอ"
+      "screen_cue": "แถบตัวเลขเทียบ '3.5s scripted' vs '~1s actual' โชว์ชัดบนจอ",
+      "voice_job_id": "579fe0d5-0386-4baa-8177-bef90eda1461",
+      "voice_status": "เจนแล้วด้วย text2speech_v2 variant elevenlabs — วัดความยาวจริงด้วย ffprobe แล้ว แต่ผม (Claude) ยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน",
+      "sec_measured": 6.35
     },
     {
       "id": "S-04",
@@ -109,7 +121,10 @@
         10.5,
         15.083
       ],
-      "screen_cue": "เฟรมขยายใหญ่เต็มจอ ไม่มี badge/overlay กวนภาพ — ให้ภาพพูดเอง"
+      "screen_cue": "เฟรมขยายใหญ่เต็มจอ ไม่มี badge/overlay กวนภาพ — ให้ภาพพูดเอง",
+      "voice_job_id": "23d84e15-98dc-48d7-908c-d7f70c3b8dfb",
+      "voice_status": "เจนแล้วด้วย text2speech_v2 variant elevenlabs — วัดความยาวจริงด้วย ffprobe แล้ว แต่ผม (Claude) ยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน",
+      "sec_measured": 10.53
     },
     {
       "id": "S-05",
@@ -126,7 +141,10 @@
       "keyframe_source": "end card",
       "prompt_excerpt_short": null,
       "pip_window_sec": null,
-      "screen_cue": "End card + ลิงก์/คำกระตุ้นไปดูเวอร์ชันยาว 6 นาที"
+      "screen_cue": "End card + ลิงก์/คำกระตุ้นไปดูเวอร์ชันยาว 6 นาที",
+      "voice_job_id": "34c1a20c-b8a7-4629-bc82-00f8cbbe2332",
+      "voice_status": "เจนแล้วด้วย text2speech_v2 variant elevenlabs — วัดความยาวจริงด้วย ffprobe แล้ว แต่ผม (Claude) ยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน",
+      "sec_measured": 5.56
     }
   ],
   "chars_total": 566,
@@ -146,14 +164,15 @@
     "note": "ยังไม่เจนเสียงจริง"
   },
   "duration_measured": {
-    "speech_sec": null,
-    "lines": null,
-    "note": "ยังไม่มีการเจนเสียง จึงยังไม่มีค่าที่วัดจริง"
+    "speech_sec_total": 46.58,
+    "lines": 6,
+    "note": "วัดจาก ffprobe ของไฟล์เสียงจริงที่เจนแล้ว (model text2speech_v2, variant elevenlabs, mook2) — ยังไม่เคยฟังเสียงจริงด้วยหูเลย (ไม่มีหู) รอเจ้าของฟังรีวิวก่อนไปขั้นประกอบคลิป ตาม S2.5 Review Gate"
   },
   "not_checked": [
     "sec ทุกบรรทัดเป็นค่าประเมินจาก cps เท่านั้น ยังไม่เจน/ฟังเสียงจริง — ถ้าพากย์จริงช้ากว่าที่ประเมิน อาจเกิน 60s ต้องตัดคำเพิ่ม",
     "S-02 (บีต climax หลัก) รวม 2 ท่า (P3-03+P3-04) เป็นประโยคเดียว — ยังไม่ได้ทดสอบว่าพูดรวดเดียวจบใน 13s จริงไหมหลังเจนเสียง",
     "keyframe/label 'MISSING' สำหรับ P3-04 ยังเป็นแค่ไอเดีย ยังไม่ได้ทำกราฟิกจริง",
     "ยังไม่ได้ extract keyframe ใหม่หรือตัดคลิปจริงมาประกอบ — อ้างอิง timestamp จากรายงานเท่านั้น"
-  ]
+  ],
+  "model_correction_note": "แก้จากที่เคยสมมติไว้ก่อนหน้า: เครื่องมือจริงไม่มี model name elevenlabs_v4 หรือ param dialogue — ของจริงคือ model text2speech_v2, variant elevenlabs, voice_type/voice_id เดิม, ส่งทีละบรรทัดผ่าน generate_audio_batch"
 }
