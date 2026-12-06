@@ -1,0 +1,179 @@
+{
+  "title": "Royal Fashion Film QA — Short Reel (≤60s climax cut)",
+  "status": "DRAFT — ตัดจากเวอร์ชันยาว (narration-script_lines_v2_deepdive.json) รอเจ้าของรีวิว ยังไม่ได้เจนเสียง/วิดีโอ",
+  "source_long_form": "narration-script_lines_v2_deepdive.json (ids: P1-03, P3-03+P3-04, P3-05, P4-05)",
+  "source_report": "https://claude.ai/code/artifact/6e4a2f9a-917f-415d-ad7d-fa22f79b3242",
+  "format": "16:9 landscape (เหมือนเวอร์ชันยาว) — ตัดจังหวะไวกว่า, ไม่โชว์ prompt-card เต็มรูปแบบ (อ่านไม่ทันใน 60s), ใช้ keyword card ลอยสั้นๆ แทน",
+  "selection_rationale": "เลือกเฉพาะโมเมนต์ที่มีความขัดแย้ง/เซอร์ไพรส์สูงสุด (2 FAIL ที่เห็นภาพชัด + 1 MINOR MISS ตบท้ายปม) แล้วปิดด้วย payoff ที่แข็งแรงที่สุดของทั้งหนัง (P4-05) ตัด PASS ธรรมดาออกทั้งหมดเพราะไม่สร้างความอยากรู้",
+  "lines": [
+    {
+      "id": "S-HOOK",
+      "section": "HOOK",
+      "emotion_tag": "[excited]",
+      "text_display": "มีท่านึงในหนังแฟชั่นรอยัลเรื่องนี้... หายไปทั้งท่าเลยนะ เกิดอะไรขึ้น",
+      "text_tagged": "[excited] มีท่านึงในหนังแฟชั่นรอยัลเรื่องนี้... หายไปทั้งท่าเลยนะ เกิดอะไรขึ้น",
+      "chars": 68,
+      "sec": 5.2,
+      "highlight_keywords": [
+        "Royal Fashion Film",
+        "หายไปทั้งท่า"
+      ],
+      "verdict": null,
+      "keyframe_source": "title card + flash-cut เฟรมไฮไลต์ 3 ภาพสลับไว (P1-03 / P3-04 / P4-05)",
+      "prompt_excerpt_short": null,
+      "pip_window_sec": null,
+      "screen_cue": "Teaser ไม่เฉลยคำตอบ — ตัดเร็ว 0.3s/เฟรม กระตุ้นความอยากรู้",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 5 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน",
+      "sec_measured": 5.33
+    },
+    {
+      "id": "S-01",
+      "section": "CLIMAX_1",
+      "emotion_tag": "[mischievously]",
+      "text_display": "ท่านี้ชุดราตรียาวดันหดสั้นลงมาแค่เข่า แล้วมีส้นสูงโผล่มาอีก... นี่คือจุดที่หลุดแรงสุดจุดแรก",
+      "text_tagged": "[mischievously] ท่านี้ชุดราตรียาวดันหดสั้นลงมาแค่เข่า แล้วมีส้นสูงโผล่มาอีก... นี่คือจุดที่หลุดแรงสุดจุดแรก",
+      "chars": 91,
+      "sec": 7.0,
+      "highlight_keywords": [
+        "Floating Seat",
+        "identity drift",
+        "FAIL"
+      ],
+      "verdict": "FAIL",
+      "keyframe_source": "thumbs/p1_dress_drift.jpg (00:05.8)",
+      "prompt_excerpt_short": "Overhead Top-Down angle... dress shortens to knee-length, heels appear",
+      "pip_window_sec": [
+        5.8,
+        9.3
+      ],
+      "screen_cue": "keyframe เต็มจอ + วงกลมแดงไฮไลต์ชุด/รองเท้า + keyword card ลอย 'IDENTITY DRIFT'",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 5 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน",
+      "sec_measured": 8.2
+    },
+    {
+      "id": "S-02",
+      "section": "CLIMAX_2",
+      "emotion_tag": "[excited]",
+      "text_display": "แต่จุดที่หนักสุดในทั้งหนังคือตรงนี้ ท่าโปรไฟล์แสงทองค้างนานเกินไป จนท่าถัดไปทั้งท่า... หายไปเฉยๆ ไม่โผล่มาในคลิปเลยสักเฟรมเดียว",
+      "text_tagged": "[excited] แต่จุดที่หนักสุดในทั้งหนังคือตรงนี้ ท่าโปรไฟล์แสงทองค้างนานเกินไป จนท่าถัดไปทั้งท่า... หายไปเฉยๆ ไม่โผล่มาในคลิปเลยสักเฟรมเดียว",
+      "chars": 127,
+      "sec": 9.8,
+      "highlight_keywords": [
+        "cumulative drift",
+        "beat dropped",
+        "FAIL"
+      ],
+      "verdict": "FAIL",
+      "keyframe_source": "thumbs/p3_drift_still_profile.jpg (00:09.0) ตัดไป label 'MISSING'",
+      "prompt_excerpt_short": "Pose held 3-4s past scripted window → next pose compressed out entirely",
+      "pip_window_sec": [
+        6.0,
+        13.0
+      ],
+      "screen_cue": "เฟรม 'ค้าง' (P3-03) ตัดฮาร์ดคัทไปจอดำ+ตัวหนังสือ 'MISSING' (แทนท่า P3-04 ที่ไม่มีให้โชว์)",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 5 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน",
+      "sec_measured": 10.61
+    },
+    {
+      "id": "S-03",
+      "section": "CLIMAX_3",
+      "emotion_tag": "[thoughtful]",
+      "text_display": "ท่าสุดท้ายของพาร์ทนั้นก็เลยถูกบีบเหลือแค่วินาทีเดียว จากที่ควรจะมีตั้งสามวินาทีครึ่ง",
+      "text_tagged": "[thoughtful] ท่าสุดท้ายของพาร์ทนั้นก็เลยถูกบีบเหลือแค่วินาทีเดียว จากที่ควรจะมีตั้งสามวินาทีครึ่ง",
+      "chars": 84,
+      "sec": 6.5,
+      "highlight_keywords": [
+        "Marble Turn",
+        "compressed ~1s"
+      ],
+      "verdict": "MINOR MISS",
+      "keyframe_source": "thumbs/p3_marble_turn_compressed.jpg (00:14.8)",
+      "prompt_excerpt_short": "scripted 3.5s window → delivered ~1s",
+      "pip_window_sec": [
+        13.0,
+        15.083
+      ],
+      "screen_cue": "แถบตัวเลขเทียบ '3.5s scripted' vs '~1s actual' โชว์ชัดบนจอ",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 5 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน",
+      "sec_measured": 6.35
+    },
+    {
+      "id": "S-04",
+      "section": "PAYOFF",
+      "emotion_tag": "[excited]",
+      "text_display": "แต่สุดท้าย หนังก็จบด้วยช็อตที่แข็งแรงที่สุดในทั้งเรื่อง... full-body อลังการ พื้นสะท้อนเงา สถาปัตยกรรมเต็มเฟรม จบแบบคุ้มสุดๆ",
+      "text_tagged": "[excited] แต่สุดท้าย หนังก็จบด้วยช็อตที่แข็งแรงที่สุดในทั้งเรื่อง... full-body อลังการ พื้นสะท้อนเงา สถาปัตยกรรมเต็มเฟรม จบแบบคุ้มสุดๆ",
+      "chars": 124,
+      "sec": 9.5,
+      "highlight_keywords": [
+        "Final Royal Reveal",
+        "strongest shot overall",
+        "PASS"
+      ],
+      "verdict": "PASS",
+      "keyframe_source": "thumbs/p4_final_reveal.jpg (00:14.8)",
+      "prompt_excerpt_short": "Pull Out rapidly, revealing the enormous architecture and her complete silhouette with reflection",
+      "pip_window_sec": [
+        10.5,
+        15.083
+      ],
+      "screen_cue": "เฟรมขยายใหญ่เต็มจอ ไม่มี badge/overlay กวนภาพ — ให้ภาพพูดเอง",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 5 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน",
+      "sec_measured": 10.53
+    },
+    {
+      "id": "S-05",
+      "section": "CTA",
+      "emotion_tag": "[whispers]",
+      "text_display": "อยากดูแบบเต็มๆ ทุกท่า ทุกมุมกล้องเลยไหม... ดูเวอร์ชันยาวได้ที่คอมเมนต์นะ",
+      "text_tagged": "[whispers] อยากดูแบบเต็มๆ ทุกท่า ทุกมุมกล้องเลยไหม... ดูเวอร์ชันยาวได้ที่คอมเมนต์นะ",
+      "chars": 72,
+      "sec": 5.5,
+      "highlight_keywords": [
+        "ดูเวอร์ชันเต็ม"
+      ],
+      "verdict": null,
+      "keyframe_source": "end card",
+      "prompt_excerpt_short": null,
+      "pip_window_sec": null,
+      "screen_cue": "End card + ลิงก์/คำกระตุ้นไปดูเวอร์ชันยาว 6 นาที",
+      "voice_status": "เจนแล้วด้วย elevenlabs_v4 จริง (รวมเป็น 1 job เดียวกับอีก 5 บรรทัด) — ผมยังไม่เคยฟังเสียงจริงเลย รอเจ้าของฟังรีวิวก่อน",
+      "sec_measured": 5.56
+    }
+  ],
+  "chars_total": 566,
+  "estimate": {
+    "basis": "cps=13 ตัวอักษร/วิ (เร่งจังหวะกว่าเวอร์ชันยาวที่ใช้ cps=12) ยังไม่ใช่ค่าที่วัดจากเสียงจริง",
+    "speech_sec_total_est": 43.5,
+    "line_count": 6,
+    "fits_60s": true,
+    "note": "เหลือ buffer ~16.5s สำหรับ transition/title card/end-card hold"
+  },
+  "voice": {
+    "model": "elevenlabs_v4",
+    "param": "dialogue",
+    "voice": "mook2",
+    "voice_id": "728a8711-4136-4a85-b864-45d74a376eae",
+    "voice_type": "element",
+    "note": "ยังไม่เจนเสียงจริง"
+  },
+  "duration_measured": {
+    "speech_sec_total": 47.96,
+    "lines": 6,
+    "note": "วัดจาก ffprobe ของไฟล์เสียงจริง (1 job รวม, model elevenlabs_v4, voice mook2) — ยังไม่เคยฟังเสียงจริงด้วยหู รอเจ้าของฟังรีวิวก่อนไปขั้นประกอบคลิป ตาม S2.5 Review Gate"
+  },
+  "not_checked": [
+    "sec ทุกบรรทัดเป็นค่าประเมินจาก cps เท่านั้น ยังไม่เจน/ฟังเสียงจริง — ถ้าพากย์จริงช้ากว่าที่ประเมิน อาจเกิน 60s ต้องตัดคำเพิ่ม",
+    "S-02 (บีต climax หลัก) รวม 2 ท่า (P3-03+P3-04) เป็นประโยคเดียว — ยังไม่ได้ทดสอบว่าพูดรวดเดียวจบใน 13s จริงไหมหลังเจนเสียง",
+    "keyframe/label 'MISSING' สำหรับ P3-04 ยังเป็นแค่ไอเดีย ยังไม่ได้ทำกราฟิกจริง",
+    "ยังไม่ได้ extract keyframe ใหม่หรือตัดคลิปจริงมาประกอบ — อ้างอิง timestamp จากรายงานเท่านั้น"
+  ],
+  "model_correction_note": "เจนครั้งแรกใช้ text2speech_v2 variant elevenlabs ผิด (6 ไฟล์แยก) — เจ้าของชี้ว่า Higgsfield มี model elevenlabs_v4 แยกต่างหากจริง (เช็คกับ models_explore แล้วยืนยัน) รับ param dialogue เป็น array {text, voice_type, voice_id} สูงสุด 10 เสียง/10,000 ตัวอักษร จึงเจนใหม่เป็น 1 job เดียวรวมทั้ง 6 บรรทัดผ่าน model elevenlabs_v4 จริง แทนที่ 6 job แยกของรอบแรก",
+  "combined_audio": {
+    "job_id": "2fa0fea7-1ef6-4e25-8e9e-b32497e3a75f",
+    "model": "elevenlabs_v4",
+    "file": "combined_elevenlabs_v4.mp3 (1 ไฟล์ต่อเนื่อง รวมทั้ง 6 turn)",
+    "sec_measured": 47.960816,
+    "note": "วัดจาก ffprobe จริง แทนที่ไฟล์แยก 6 ไฟล์จาก text2speech_v2 รอบแรก"
+  }
+}

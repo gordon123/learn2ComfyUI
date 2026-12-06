@@ -1,0 +1,675 @@
+{
+  "title": "Royal Fashion Film — 4-Part QA Deep-Dive (Margot Mook narrated, 16:9 analysis recap)",
+  "status": "DRAFT v2 — แทนที่เวอร์ชันสั้น 60s เดิม — รอเจ้าของรีวิว/อนุมัติก่อน ยังไม่ได้เจนเสียงหรือวิดีโอ (ตาม S2.5 Review Gate)",
+  "source_report": "https://claude.ai/code/artifact/6e4a2f9a-917f-415d-ad7d-fa22f79b3242",
+  "format": "16:9 landscape, analysis/recap style — ไม่ผูกกับจังหวะตัดของคลิปต้นฉบับ (ต่างจาก v1 ที่พยายามพากย์ทับคลิปจริงแบบ real-time)",
+  "format_rationale": "คลิปต้นฉบับเดลิเวอร์มาเป็น 16:9 จริงอยู่แล้ว (ตามรายงาน finding 'ASPECT (NOT 9:16)') จึงไม่ต้อง crop/distort ใดๆ; ความยาวที่คำนวณได้ (~363s) ยาวกว่าคลิปต้นฉบับ 60s ประมาณ 3 เท่า เพราะอธิบายทุกท่า/ทุกมุมกล้องแบบลึก จึงต้องเป็นวิดีโอใหม่ที่หยุดเฟรมที่ keyframe ตามจังหวะเสียงพากย์ ไม่ใช่พากย์ทับคลิปเดิมแบบ real-time อีกต่อไป",
+  "layout_plan": {
+    "main_frame": "keyframe นิ่งขนาดใหญ่ (จาก thumbs/ ที่มีอยู่แล้ว 8 ไฟล์ หรือ extract ใหม่ด้วย ffmpeg -ss ตรง timestamp อีก 20 กว่าจุดที่เหลือ)",
+    "verdict_badge": "มุมบนซ้าย ป้ายสี PASS=เขียว / MINOR MISS=เหลือง / FAIL=แดง",
+    "prompt_card": "แผงด้านขวา ฟอนต์ monospace โชว์ข้อความ [Shot N] ที่ตัดมาจาก partN-prompt.md ตรงจุดตรงคำ ไม่สรุปเอง",
+    "pip_loop": "มุมล่างซ้าย คลิปจริงเล่นวน (loop) เฉพาะช่วง pip_window_sec ของแต่ละบรรทัด",
+    "scene_change_strip": "แถบล่างสุด ดึงกราฟ scene-change score จริงจากรายงานมาเป็น progress bar วิ่งไปพร้อมเสียงพากย์ (เฉพาะ 4 พาร์ทที่มีคลิปจริง ไม่รวม root-cause/end card)",
+    "subtitle": "ซับกลางล่าง เหนือแถบ scene-change strip, phrase-break ตามกฎซับของโปรเจกต์",
+    "missing_pose_treatment": "P3-04 (Staircase Descent ที่หายไปทั้งท่า) ไม่มีเฟรมให้โชว์จริง — ใช้ label 'MISSING' แทนรูป + โชว์ prompt-card เต็มๆ ให้เห็นคอนทราสต์ระหว่างที่สคริปต์ขอกับสิ่งที่ไม่เกิดขึ้นจริง"
+  },
+  "lines": [
+    {
+      "id": "H01",
+      "section": "HOOK",
+      "part": null,
+      "pose_no": null,
+      "emotion_tag": "[excited]",
+      "text_display": "มุกจะพาไปดู Royal Fashion Film หนังแฟชั่นรอยัล 4 พาร์ท ทีละท่า ทีละมุมกล้องเลยนะ ว่าตรงไหนเป๊ะ ตรงไหนหลุดบ้าง",
+      "text_tagged": "[excited] มุกจะพาไปดู Royal Fashion Film หนังแฟชั่นรอยัล 4 พาร์ท ทีละท่า ทีละมุมกล้องเลยนะ ว่าตรงไหนเป๊ะ ตรงไหนหลุดบ้าง",
+      "chars": 109,
+      "sec": 9.1,
+      "highlight_keywords": [
+        "Royal Fashion Film",
+        "MiniMax H3 Ref2VA QA"
+      ],
+      "verdict": null,
+      "keyframe_source": "title card (ไม่ใช่ keyframe)",
+      "prompt_excerpt": null,
+      "pip_window_sec": null,
+      "screen_cue": "Title card เต็มจอ 16:9 ก่อนเข้าพาร์ท 1"
+    },
+    {
+      "id": "P1-INTRO",
+      "section": "PART_INTRO",
+      "part": "1",
+      "pose_no": null,
+      "emotion_tag": "[excited]",
+      "text_display": "เริ่มพาร์ทแรก สตูดิโอ 5 ท่าแรก จากเอนทรานซ์เท่ๆ ไปจนถึงท่าลมพัดปิดฉาก",
+      "text_tagged": "[excited] เริ่มพาร์ทแรก สตูดิโอ 5 ท่าแรก จากเอนทรานซ์เท่ๆ ไปจนถึงท่าลมพัดปิดฉาก",
+      "chars": 69,
+      "sec": 5.8,
+      "highlight_keywords": [
+        "Part 1",
+        "Studio poses 1-5"
+      ],
+      "verdict": null,
+      "keyframe_source": "section card",
+      "prompt_excerpt": null,
+      "pip_window_sec": null,
+      "screen_cue": "Section card: 'Part 1 — Studio, poses 1-5'"
+    },
+    {
+      "id": "P1-01",
+      "section": "POSE",
+      "part": "1",
+      "pose_no": 1,
+      "emotion_tag": "[mischievously]",
+      "text_display": "ท่าแรก Commanding Entrance กล้องมุมต่ำสุดๆ มีกรอบไฟพาเนล มีหมอกฟุ้ง พื้นสะท้อนเงา จัดเต็มตามสคริปต์... แต่สังเกตเท้าดีๆ มีรองเท้าแตะโผล่มา ทั้งที่ภาพอ้างอิงไม่มีรองเท้าเลย ให้ Minor Miss",
+      "text_tagged": "[mischievously] ท่าแรก Commanding Entrance กล้องมุมต่ำสุดๆ มีกรอบไฟพาเนล มีหมอกฟุ้ง พื้นสะท้อนเงา จัดเต็มตามสคริปต์... แต่สังเกตเท้าดีๆ มีรองเท้าแตะโผล่มา ทั้งที่ภาพอ้างอิงไม่มีรองเท้าเลย ให้ Minor Miss",
+      "chars": 186,
+      "sec": 15.5,
+      "highlight_keywords": [
+        "Commanding Entrance",
+        "Low Angle",
+        "footwear invented",
+        "MINOR MISS"
+      ],
+      "verdict": "MINOR MISS",
+      "keyframe_source": "thumbs/p1_entrance.jpg (00:00.3)",
+      "prompt_excerpt": "[Shot 1] A Low Angle, near-28mm perspective frames <Subject 1> as she walks diagonally across <Subject 2> and suddenly stops... The camera dollies out at a matched retreating pace as she approaches, her reflection stretching long across the glossy floor beneath her.",
+      "pip_window_sec": [
+        0.3,
+        3.5
+      ],
+      "screen_cue": "keyframe + prompt-card [Shot 1]; วงกลมแดงไฮไลต์รองเท้าแตะที่เท้า"
+    },
+    {
+      "id": "P1-02",
+      "section": "POSE",
+      "part": "1",
+      "pose_no": 2,
+      "emotion_tag": "[giggling]",
+      "text_display": "ท่าสอง Eye-Line Glance ล็อกเฟรมเหลือแค่ตา แก้ม หู เส้นผม ไม่มีอย่างอื่นโผล่มาเลย ตรงเงื่อนไข exclusive framing ที่สคริปต์ล็อกไว้แบบเป๊ะเวอร์ ให้ Pass เต็มๆ",
+      "text_tagged": "[giggling] ท่าสอง Eye-Line Glance ล็อกเฟรมเหลือแค่ตา แก้ม หู เส้นผม ไม่มีอย่างอื่นโผล่มาเลย ตรงเงื่อนไข exclusive framing ที่สคริปต์ล็อกไว้แบบเป๊ะเวอร์ ให้ Pass เต็มๆ",
+      "chars": 155,
+      "sec": 12.9,
+      "highlight_keywords": [
+        "Eye-Line Glance",
+        "exclusive framing",
+        "PASS"
+      ],
+      "verdict": "PASS",
+      "keyframe_source": "thumbs (extract 00:03.7 จาก clip1.mp4)",
+      "prompt_excerpt": "[Shot 2] At 00:03.500, the camera cuts to a drastically tighter reverse angle extreme close-up from behind <Subject 1> — the frame filled edge-to-edge by one eye, her cheek, and flowing hair, nothing else visible at any edge... A sharp photographic flash of light crosses the frame.",
+      "pip_window_sec": [
+        3.7,
+        5.8
+      ],
+      "screen_cue": "keyframe + prompt-card [Shot 2]"
+    },
+    {
+      "id": "P1-03",
+      "section": "POSE",
+      "part": "1",
+      "pose_no": 3,
+      "emotion_tag": "[thoughtful]",
+      "text_display": "ท่าสาม Floating Seat มุมกล้องมองจากด้านบนมาเป๊ะตามสคริปต์ แต่ชุดราตรียาวดันหดสั้นลงมาแค่เข่า แล้วมีส้นสูงแหลมโผล่มาอีก นี่คือจุดที่ identity เพี้ยนแรงที่สุดในทั้งหนังเรื่องเลย ให้ Fail",
+      "text_tagged": "[thoughtful] ท่าสาม Floating Seat มุมกล้องมองจากด้านบนมาเป๊ะตามสคริปต์ แต่ชุดราตรียาวดันหดสั้นลงมาแค่เข่า แล้วมีส้นสูงแหลมโผล่มาอีก นี่คือจุดที่ identity เพี้ยนแรงที่สุดในทั้งหนังเรื่องเลย ให้ Fail",
+      "chars": 184,
+      "sec": 15.3,
+      "highlight_keywords": [
+        "Floating Seat",
+        "Overhead Top-Down",
+        "identity drift",
+        "FAIL"
+      ],
+      "verdict": "FAIL",
+      "keyframe_source": "thumbs/p1_dress_drift.jpg (00:05.8)",
+      "prompt_excerpt": "[Shot 3] At 00:05.500, the camera cuts to an Overhead Top-Down angle, revealing <Subject 1> seated asymmetrically on a minimalist geometric platform... The camera performs a slow 360-Degree Orbit around her at a constant radius.",
+      "pip_window_sec": [
+        5.8,
+        9.3
+      ],
+      "screen_cue": "keyframe + prompt-card [Shot 3]; วงกลมแดงไฮไลต์ชุดสั้น+ส้นสูง"
+    },
+    {
+      "id": "P1-04",
+      "section": "POSE",
+      "part": "1",
+      "pose_no": 4,
+      "emotion_tag": "[excited]",
+      "text_display": "ท่าสี่ Extended Silhouette แก้เกมปัญหาเรื่องรองเท้าที่สคริปต์ไม่ได้กำหนดไว้ ด้วยการให้ผ้าสไบมาเป็นพระเอกของเฟรมแทน ภาพ forced-perspective ที่ผ้าใหญ่คลุมหน้าจอออกมาสวยเป๊ะตามที่ตั้งใจ ให้ Pass",
+      "text_tagged": "[excited] ท่าสี่ Extended Silhouette แก้เกมปัญหาเรื่องรองเท้าที่สคริปต์ไม่ได้กำหนดไว้ ด้วยการให้ผ้าสไบมาเป็นพระเอกของเฟรมแทน ภาพ forced-perspective ที่ผ้าใหญ่คลุมหน้าจอออกมาสวยเป๊ะตามที่ตั้งใจ ให้ Pass",
+      "chars": 191,
+      "sec": 15.9,
+      "highlight_keywords": [
+        "Extended Silhouette",
+        "forced perspective",
+        "sash as hero fabric",
+        "PASS"
+      ],
+      "verdict": "PASS",
+      "keyframe_source": "thumbs (extract 00:09.3 จาก clip1.mp4)",
+      "prompt_excerpt": "[Shot 4] At 00:09.000, the camera cuts to an ultra-low, Dutch-tilted diagonal angle... her trailing sash pooling and extending toward the lens through forced perspective so it dominates the foreground while her face stays sharply recognizable in the distance.",
+      "pip_window_sec": [
+        9.3,
+        11.8
+      ],
+      "screen_cue": "keyframe + prompt-card [Shot 4]"
+    },
+    {
+      "id": "P1-05",
+      "section": "POSE",
+      "part": "1",
+      "pose_no": 5,
+      "emotion_tag": "[chuckles]",
+      "text_display": "ท่าห้า Wind Pose ปิดพาร์ทด้วยโปรไฟล์ด้านข้างแท้ๆ สไบกับเส้นผมพริ้วมีโมชันเบลอ หมอกฟุ้งประกอบ เอกลักษณ์ที่หายไปตอนท่าสามกลับมาครบเลย ให้ Pass",
+      "text_tagged": "[chuckles] ท่าห้า Wind Pose ปิดพาร์ทด้วยโปรไฟล์ด้านข้างแท้ๆ สไบกับเส้นผมพริ้วมีโมชันเบลอ หมอกฟุ้งประกอบ เอกลักษณ์ที่หายไปตอนท่าสามกลับมาครบเลย ให้ Pass",
+      "chars": 140,
+      "sec": 11.7,
+      "highlight_keywords": [
+        "Wind Pose",
+        "true profile",
+        "identity recovered",
+        "PASS"
+      ],
+      "verdict": "PASS",
+      "keyframe_source": "thumbs/p1_wind_pose.jpg (00:11.8)",
+      "prompt_excerpt": "[Shot 5] At 00:11.500, the camera cuts to a true Profile angle and begins a Tracking Shot moving parallel to <Subject 1>... Loose hair strands sweep directly across the lens as the camera passes behind her moving hair into the shot's closing darkness at 00:15.000.",
+      "pip_window_sec": [
+        11.8,
+        15.083
+      ],
+      "screen_cue": "keyframe + prompt-card [Shot 5]"
+    },
+    {
+      "id": "P2-INTRO",
+      "section": "PART_INTRO",
+      "part": "2",
+      "pose_no": null,
+      "emotion_tag": "[excited]",
+      "text_display": "ขึ้นพาร์ทสอง ยังอยู่สตูดิโอเดิม แต่เป็น 5 ท่าหลัง ตั้งแต่ดีเทลมือไปจนถึงเฟรมปิดที่ควรจะอลังการที่สุด",
+      "text_tagged": "[excited] ขึ้นพาร์ทสอง ยังอยู่สตูดิโอเดิม แต่เป็น 5 ท่าหลัง ตั้งแต่ดีเทลมือไปจนถึงเฟรมปิดที่ควรจะอลังการที่สุด",
+      "chars": 100,
+      "sec": 8.3,
+      "highlight_keywords": [
+        "Part 2",
+        "Studio poses 6-10"
+      ],
+      "verdict": null,
+      "keyframe_source": "section card",
+      "prompt_excerpt": null,
+      "pip_window_sec": null,
+      "screen_cue": "Section card: 'Part 2 — Studio, poses 6-10'"
+    },
+    {
+      "id": "P2-01",
+      "section": "POSE",
+      "part": "2",
+      "pose_no": 6,
+      "emotion_tag": "[thoughtful]",
+      "text_display": "ท่าหก Hand Detail โคลสอัพมาโครที่ปลายนิ้วแตะผ้าสไบ กายวิภาคมือถูกต้อง ดีเทลผ้าคมชัด ตรงภาพอ้างอิงเป๊ะ ให้ Pass",
+      "text_tagged": "[thoughtful] ท่าหก Hand Detail โคลสอัพมาโครที่ปลายนิ้วแตะผ้าสไบ กายวิภาคมือถูกต้อง ดีเทลผ้าคมชัด ตรงภาพอ้างอิงเป๊ะ ให้ Pass",
+      "chars": 110,
+      "sec": 9.2,
+      "highlight_keywords": [
+        "Hand Detail",
+        "macro",
+        "PASS"
+      ],
+      "verdict": "PASS",
+      "keyframe_source": "thumbs (extract 00:00.3 จาก clip2.mp4)",
+      "prompt_excerpt": "[Shot 1] A macro-lens fashion close-up on <Subject 1>'s hand as her fingertips delicately adjust the edge of her sash where it meets her shoulder... A Rack Focus carries the focal plane from her fingertips to the sash's fabric weave, to the diamond stud earring beyond it, to her eyes.",
+      "pip_window_sec": [
+        0.3,
+        2.5
+      ],
+      "screen_cue": "keyframe + prompt-card [Shot 1]"
+    },
+    {
+      "id": "P2-02",
+      "section": "POSE",
+      "part": "2",
+      "pose_no": 7,
+      "emotion_tag": "[mischievously]",
+      "text_display": "ท่าเจ็ด Spiral Turn หมุนตัวบิดไปด้านหลัง แขนยื่นแนวทแยง สไบปลิว ตรงท่าและทิศทางกล้องตามสคริปต์ แต่สไบเส้นเดียวจากไหล่ข้างเดียว ดันเรนเดอร์ออกมาเป็นสายคาดสองเส้นไขว้กัน เป็น wardrobe drift เล็กๆ ที่แก้ได้ ให้ Minor Miss",
+      "text_tagged": "[mischievously] ท่าเจ็ด Spiral Turn หมุนตัวบิดไปด้านหลัง แขนยื่นแนวทแยง สไบปลิว ตรงท่าและทิศทางกล้องตามสคริปต์ แต่สไบเส้นเดียวจากไหล่ข้างเดียว ดันเรนเดอร์ออกมาเป็นสายคาดสองเส้นไขว้กัน เป็น wardrobe drift เล็กๆ ที่แก้ได้ ให้ Minor Miss",
+      "chars": 218,
+      "sec": 18.2,
+      "highlight_keywords": [
+        "Spiral Turn",
+        "360-Degree Orbit",
+        "wardrobe drift",
+        "MINOR MISS"
+      ],
+      "verdict": "MINOR MISS",
+      "keyframe_source": "thumbs (extract 00:04.0 จาก clip2.mp4)",
+      "prompt_excerpt": "[Shot 2] At 00:02.500, the camera cuts to a wide framing as <Subject 1> performs a sharp, controlled pivot... The camera circles her in a 360-Degree Orbit rotating in the opposite direction from Shot 3 of Part 1.",
+      "pip_window_sec": [
+        2.5,
+        5.5
+      ],
+      "screen_cue": "keyframe + prompt-card [Shot 2]; วงกลมไฮไลต์สไบที่ไขว้กัน"
+    },
+    {
+      "id": "P2-03",
+      "section": "POSE",
+      "part": "2",
+      "pose_no": 8,
+      "emotion_tag": "[chuckles]",
+      "text_display": "ท่าแปด Lens Reach ท่าเอื้อมฝ่ามือมาจนเต็มเฟรมเลนส์ เรนเดอร์ออกมาถูกต้อง แต่มาช้ากว่าหน้าต่างเวลาที่สคริปต์กำหนดไว้ประมาณ 1 วินาที เป็นตัวอย่างของ cumulative drift ไม่ใช่ท่าที่หายไปนะ ให้ Minor Miss",
+      "text_tagged": "[chuckles] ท่าแปด Lens Reach ท่าเอื้อมฝ่ามือมาจนเต็มเฟรมเลนส์ เรนเดอร์ออกมาถูกต้อง แต่มาช้ากว่าหน้าต่างเวลาที่สคริปต์กำหนดไว้ประมาณ 1 วินาที เป็นตัวอย่างของ cumulative drift ไม่ใช่ท่าที่หายไปนะ ให้ Minor Miss",
+      "chars": 197,
+      "sec": 16.4,
+      "highlight_keywords": [
+        "Lens Reach",
+        "cumulative drift ~1s late",
+        "MINOR MISS"
+      ],
+      "verdict": "MINOR MISS",
+      "keyframe_source": "thumbs (extract 00:06.5 จาก clip2.mp4 — scripted 00:05.6)",
+      "prompt_excerpt": "[Shot 3] At 00:05.500, the camera cuts to a frontal framing as <Subject 1> suddenly steps toward camera... The camera performs a rapid forward Push In... until her palm fills the entire frame edge-to-edge.",
+      "pip_window_sec": [
+        5.5,
+        7.5
+      ],
+      "screen_cue": "keyframe + prompt-card [Shot 3]; แถบเทียบเวลา สคริปต์ vs จริง"
+    },
+    {
+      "id": "P2-04",
+      "section": "POSE",
+      "part": "2",
+      "pose_no": 9,
+      "emotion_tag": "[mischievously]",
+      "text_display": "ท่าเก้า Vertical Sculpture มุม Dutch angle กับท่าแขนสองข้างตรงข้ามกัน จับคู่กันได้ดี แต่มีรองเท้าทองโผล่มาอีกแล้ว ปัญหารองเท้าที่ไม่ได้กำหนดไว้ เหมือนที่เจอตั้งแต่ท่าแรกของพาร์ทหนึ่ง ให้ Minor Miss",
+      "text_tagged": "[mischievously] ท่าเก้า Vertical Sculpture มุม Dutch angle กับท่าแขนสองข้างตรงข้ามกัน จับคู่กันได้ดี แต่มีรองเท้าทองโผล่มาอีกแล้ว ปัญหารองเท้าที่ไม่ได้กำหนดไว้ เหมือนที่เจอตั้งแต่ท่าแรกของพาร์ทหนึ่ง ให้ Minor Miss",
+      "chars": 197,
+      "sec": 16.4,
+      "highlight_keywords": [
+        "Vertical Sculpture",
+        "Dutch Angle",
+        "gold shoe invented",
+        "MINOR MISS"
+      ],
+      "verdict": "MINOR MISS",
+      "keyframe_source": "thumbs (extract 00:07.5 จาก clip2.mp4)",
+      "prompt_excerpt": "[Shot 4] At 00:07.500, the camera cuts to an extreme Dutch Angle, Worm's-Eye-View wide shot looking sharply upward at <Subject 1>, now in a dramatically elongated pose — one arm reaching vertically upward, the opposite arm angled downward.",
+      "pip_window_sec": [
+        7.5,
+        10.5
+      ],
+      "screen_cue": "keyframe + prompt-card [Shot 4]; วงกลมไฮไลต์รองเท้าทอง"
+    },
+    {
+      "id": "P2-05",
+      "section": "POSE",
+      "part": "2",
+      "pose_no": 10,
+      "emotion_tag": "[thoughtful]",
+      "text_display": "ท่าสิบ Iconic Final Frame เปิดถูกต้องด้วยโคลสอัพสุดขั้วที่ดวงตา แต่พอกล้องถอยออกมา ดันหยุดแค่ช็อตครึ่งอก ไม่ไปถึงขนาด full-body อลังการที่สคริปต์เขียนไว้ก่อนตัดดำ พีคของพาร์ทนี้เลยยังมาไม่เต็มร้อย ให้ Minor Miss",
+      "text_tagged": "[thoughtful] ท่าสิบ Iconic Final Frame เปิดถูกต้องด้วยโคลสอัพสุดขั้วที่ดวงตา แต่พอกล้องถอยออกมา ดันหยุดแค่ช็อตครึ่งอก ไม่ไปถึงขนาด full-body อลังการที่สคริปต์เขียนไว้ก่อนตัดดำ พีคของพาร์ทนี้เลยยังมาไม่เต็มร้อย ให้ Minor Miss",
+      "chars": 211,
+      "sec": 17.6,
+      "highlight_keywords": [
+        "Iconic Final Frame",
+        "pull-out underdelivers",
+        "MINOR MISS"
+      ],
+      "verdict": "MINOR MISS",
+      "keyframe_source": "thumbs/p2_final_underdeliver.jpg (00:12.0, scripted open 00:10.5)",
+      "prompt_excerpt": "[Shot 5] At 00:10.500, the camera cuts to an extreme close-up on <Subject 1>'s eyes... The camera performs a rapid Pull Out from this close-up into a monumental full-body hero shot, revealing <Subject 1> standing completely still... with the entire luxury studio and her reflection on the glossy floor revealed beneath her.",
+      "pip_window_sec": [
+        10.5,
+        15.083
+      ],
+      "screen_cue": "keyframe + prompt-card [Shot 5]; ไฮไลต์คำว่า 'monumental full-body hero shot' เทียบกับเฟรมจริงที่ได้แค่ครึ่งอก"
+    },
+    {
+      "id": "P3-INTRO",
+      "section": "PART_INTRO",
+      "part": "3",
+      "pose_no": null,
+      "emotion_tag": "[thoughtful]",
+      "text_display": "มาถึงพาร์ทสาม ย้ายฉากไปพระราชวังแล้ว 5 ท่าแรกของพาร์ทนี้คือเคสที่หลุดหนักสุดในทั้งหนังเรื่องเลย",
+      "text_tagged": "[thoughtful] มาถึงพาร์ทสาม ย้ายฉากไปพระราชวังแล้ว 5 ท่าแรกของพาร์ทนี้คือเคสที่หลุดหนักสุดในทั้งหนังเรื่องเลย",
+      "chars": 95,
+      "sec": 7.9,
+      "highlight_keywords": [
+        "Part 3",
+        "Palace poses 1-5",
+        "the drift case"
+      ],
+      "verdict": null,
+      "keyframe_source": "section card",
+      "prompt_excerpt": null,
+      "pip_window_sec": null,
+      "screen_cue": "Section card: 'Part 3 — Palace, poses 1-5 (the drift case)'"
+    },
+    {
+      "id": "P3-01",
+      "section": "POSE",
+      "part": "3",
+      "pose_no": 1,
+      "emotion_tag": "[thoughtful]",
+      "text_display": "ท่าแรกของพาร์ทสาม Palace Arrival เปิดด้วยช็อตสถาปัตยกรรมมุมต่ำที่สวยมาก มีพื้นหินอ่อนสะท้อนเงา เสาใหญ่ แสงจากหน้าต่างโค้ง แต่ไม่ได้เชื่อมกับช็อตปิดของพาร์ทสองที่เป็นภาพสะท้อนกับแฟลชเลย ยืนยันว่าการเชื่อมคลิปด้วยคำบรรยายอย่างเดียวไม่การันตีว่าภาพจะต่อกันจริง ให้ Minor Miss",
+      "text_tagged": "[thoughtful] ท่าแรกของพาร์ทสาม Palace Arrival เปิดด้วยช็อตสถาปัตยกรรมมุมต่ำที่สวยมาก มีพื้นหินอ่อนสะท้อนเงา เสาใหญ่ แสงจากหน้าต่างโค้ง แต่ไม่ได้เชื่อมกับช็อตปิดของพาร์ทสองที่เป็นภาพสะท้อนกับแฟลชเลย ยืนยันว่าการเชื่อมคลิปด้วยคำบรรยายอย่างเดียวไม่การันตีว่าภาพจะต่อกันจริง ให้ Minor Miss",
+      "chars": 272,
+      "sec": 22.7,
+      "highlight_keywords": [
+        "Palace Arrival",
+        "no cross-part echo",
+        "MINOR MISS"
+      ],
+      "verdict": "MINOR MISS",
+      "keyframe_source": "thumbs (extract 00:00.3 จาก clip3.mp4)",
+      "prompt_excerpt": "[Shot 1] The shot opens on a held, motionless instant that graphically matches the reflection-and-flash ending of the preceding sequence... before the light settles and widens into a Wide Shot, Low Angle view of the grand hall.",
+      "pip_window_sec": [
+        0.3,
+        3.5
+      ],
+      "screen_cue": "keyframe + prompt-card [Shot 1]; ไฮไลต์ประโยค 'graphically matches the reflection-and-flash ending' เทียบกับเฟรมจริงที่ไม่ตรง"
+    },
+    {
+      "id": "P3-02",
+      "section": "POSE",
+      "part": "3",
+      "pose_no": 2,
+      "emotion_tag": "[excited]",
+      "text_display": "ท่าสอง Column Reveal มุมสามส่วนสี่ มือแตะเสา แสงทองจากหน้าต่างตกกระทบพอดี นี่คือหนึ่งในช็อตที่แข็งแรงที่สุดในหนังทั้งเรื่องเลย ให้ Pass",
+      "text_tagged": "[excited] ท่าสอง Column Reveal มุมสามส่วนสี่ มือแตะเสา แสงทองจากหน้าต่างตกกระทบพอดี นี่คือหนึ่งในช็อตที่แข็งแรงที่สุดในหนังทั้งเรื่องเลย ให้ Pass",
+      "chars": 135,
+      "sec": 11.2,
+      "highlight_keywords": [
+        "Column Reveal",
+        "Three-Quarter Angle",
+        "strongest shot in film",
+        "PASS"
+      ],
+      "verdict": "PASS",
+      "keyframe_source": "thumbs/p3_column_reveal.jpg (00:04.5)",
+      "prompt_excerpt": "[Shot 2] At 00:03.500... The camera emerges from behind her shoulder in a Three-Quarter Angle as she places one hand against a monumental column and turns her face toward camera. The camera Pushes In as she turns her head toward the window light.",
+      "pip_window_sec": [
+        3.5,
+        6.0
+      ],
+      "screen_cue": "keyframe + prompt-card [Shot 2]"
+    },
+    {
+      "id": "P3-03",
+      "section": "POSE",
+      "part": "3",
+      "pose_no": 3,
+      "emotion_tag": "[mischievously]",
+      "text_display": "ท่าสาม Golden Profile ตัวท่าโปรไฟล์เองถูกต้องตามสคริปต์ แต่ปัญหาคือมันค้างอยู่แบบนั้นเกินหน้าต่างเวลาที่กำหนดไปประมาณ 3-4 วินาที ยาวไปจนถึงนาทีที่เก้าของคลิปเลย นี่คือจุดเริ่มต้นของปัญหาคัมมูเลทีฟดริฟต์ที่ลามไปกระทบท่าถัดไปทั้งหมด ให้ Fail",
+      "text_tagged": "[mischievously] ท่าสาม Golden Profile ตัวท่าโปรไฟล์เองถูกต้องตามสคริปต์ แต่ปัญหาคือมันค้างอยู่แบบนั้นเกินหน้าต่างเวลาที่กำหนดไปประมาณ 3-4 วินาที ยาวไปจนถึงนาทีที่เก้าของคลิปเลย นี่คือจุดเริ่มต้นของปัญหาคัมมูเลทีฟดริฟต์ที่ลามไปกระทบท่าถัดไปทั้งหมด ให้ Fail",
+      "chars": 239,
+      "sec": 19.9,
+      "highlight_keywords": [
+        "Golden Profile",
+        "held 3-4s past window",
+        "cumulative drift start",
+        "FAIL"
+      ],
+      "verdict": "FAIL",
+      "keyframe_source": "thumbs/p3_drift_still_profile.jpg (00:09.0, scripted window 00:06.0-00:09.0)",
+      "prompt_excerpt": "[Shot 3] At 00:06.000, her head completes the turn into a true Profile portrait beside a tall palace window; the camera holds the silhouette briefly. A controlled Rack Focus shifts the sharp plane from the architectural background to her eye.",
+      "pip_window_sec": [
+        6.0,
+        9.0
+      ],
+      "screen_cue": "keyframe + prompt-card [Shot 3]; แถบเวลาแดงโชว์ scene-change score ใกล้ 0 ที่ 9.0s/11.5s"
+    },
+    {
+      "id": "P3-04",
+      "section": "POSE",
+      "part": "3",
+      "pose_no": 4,
+      "emotion_tag": "[thoughtful]",
+      "text_display": "ท่าสี่ Staircase Descent ที่สคริปต์เขียนไว้ว่าต้องนั่งลงบนขั้นบันไดหินอ่อน... ไม่ปรากฏในคลิปเลยสักเฟรมเดียว เวลาที่ควรจะเป็นของท่านี้ถูกท่าก่อนหน้ากินไปจนหมด ไม่ใช่แค่มาช้า แต่หายไปทั้งท่าเลย ให้ Fail",
+      "text_tagged": "[thoughtful] ท่าสี่ Staircase Descent ที่สคริปต์เขียนไว้ว่าต้องนั่งลงบนขั้นบันไดหินอ่อน... ไม่ปรากฏในคลิปเลยสักเฟรมเดียว เวลาที่ควรจะเป็นของท่านี้ถูกท่าก่อนหน้ากินไปจนหมด ไม่ใช่แค่มาช้า แต่หายไปทั้งท่าเลย ให้ Fail",
+      "chars": 200,
+      "sec": 16.7,
+      "highlight_keywords": [
+        "Staircase Descent",
+        "beat dropped entirely",
+        "FAIL"
+      ],
+      "verdict": "FAIL",
+      "keyframe_source": "thumbs (ไม่มีเฟรมให้โชว์ — นี่คือประเด็น ใช้เฟรม 00:13.0 แทนที่เป็นช่วงที่ควรเป็น pose นี้)",
+      "prompt_excerpt": "[Shot 4] At 00:09.000, the camera completes the rotation and reveals her now seated elegantly on a wide marble step, one knee raised, the opposite leg naturally extended. The camera Pedestals Up on a diagonal path as she subtly adjusts her posture.",
+      "pip_window_sec": [
+        9.0,
+        13.0
+      ],
+      "screen_cue": "โชว์ prompt-card เต็มๆ คู่กับเฟรมจริงที่ไม่มีท่านี้เลย — ใช้ label 'MISSING' แทนรูป"
+    },
+    {
+      "id": "P3-05",
+      "section": "POSE",
+      "part": "3",
+      "pose_no": 5,
+      "emotion_tag": "[thoughtful]",
+      "text_display": "ท่าห้า Marble Turn ท่าหมุนตัวหันหลังมองย้อนกลับมา สุดท้ายก็มาจริง แต่ถูกบีบเหลือแค่ประมาณ 1 วินาทีสุดท้ายของคลิป จากที่สคริปต์ให้เวลาไว้ตั้ง 3.5 วินาที ให้ Minor Miss",
+      "text_tagged": "[thoughtful] ท่าห้า Marble Turn ท่าหมุนตัวหันหลังมองย้อนกลับมา สุดท้ายก็มาจริง แต่ถูกบีบเหลือแค่ประมาณ 1 วินาทีสุดท้ายของคลิป จากที่สคริปต์ให้เวลาไว้ตั้ง 3.5 วินาที ให้ Minor Miss",
+      "chars": 166,
+      "sec": 13.8,
+      "highlight_keywords": [
+        "Marble Turn",
+        "compressed to ~1s",
+        "MINOR MISS"
+      ],
+      "verdict": "MINOR MISS",
+      "keyframe_source": "thumbs/p3_marble_turn_compressed.jpg (00:14.8, scripted window 00:11.5-00:15.0)",
+      "prompt_excerpt": "[Shot 5] At 00:11.500, as the foreground clears, reveal her standing again at the base of the staircase in a different asymmetrical pose — torso turned away, head looking back directly toward the lens. The camera performs a 360-Degree Orbit circling in the opposite direction from her own body turn.",
+      "pip_window_sec": [
+        13.0,
+        15.083
+      ],
+      "screen_cue": "keyframe + prompt-card [Shot 5]; แถบเทียบ 3.5s สคริปต์ vs ~1s จริง"
+    },
+    {
+      "id": "P3-ROOTCAUSE",
+      "section": "ROOT_CAUSE",
+      "part": "3",
+      "pose_no": null,
+      "emotion_tag": "[thoughtful]",
+      "text_display": "สรุปสาเหตุของพาร์ทสามคือ ท่าโปรไฟล์แสงทองค้างนานเกินไป แล้วเวลาที่มันขโมยไป ก็ไปหักออกจากท่าถัดไปทั้งหมด นี่คือจุดเรียนรู้ใหญ่สุดของทั้งสี่พาร์ทเลย ทุกท่าที่เป็นการค้างโพสหรือพอร์เทรต ต้องกำหนดเพดานเวลาชัดเจนตั้งแต่ในสคริปต์",
+      "text_tagged": "[thoughtful] สรุปสาเหตุของพาร์ทสามคือ ท่าโปรไฟล์แสงทองค้างนานเกินไป แล้วเวลาที่มันขโมยไป ก็ไปหักออกจากท่าถัดไปทั้งหมด นี่คือจุดเรียนรู้ใหญ่สุดของทั้งสี่พาร์ทเลย ทุกท่าที่เป็นการค้างโพสหรือพอร์เทรต ต้องกำหนดเพดานเวลาชัดเจนตั้งแต่ในสคริปต์",
+      "chars": 224,
+      "sec": 18.7,
+      "highlight_keywords": [
+        "cumulative drift",
+        "root cause",
+        "duration ceiling fix"
+      ],
+      "verdict": null,
+      "keyframe_source": "diagram (ไม่ใช่ keyframe) — ลูกศรจาก Pose 3 ไปขโมยเวลา Pose 4/5",
+      "prompt_excerpt": null,
+      "pip_window_sec": null,
+      "screen_cue": "แผนภาพอธิบาย timeline Pose 3→4→5 ของพาร์ท 3 พร้อมอ้างอิง references/multi-pose-fashion-sequence.md #1"
+    },
+    {
+      "id": "P4-INTRO",
+      "section": "PART_INTRO",
+      "part": "4",
+      "pose_no": null,
+      "emotion_tag": "[excited]",
+      "text_display": "ปิดท้ายด้วยพาร์ทสี่ 5 ท่าสุดท้ายในพระราชวัง พาร์ทนี้คือพาร์ทที่ดีที่สุดของทั้งหนังเรื่องเลย",
+      "text_tagged": "[excited] ปิดท้ายด้วยพาร์ทสี่ 5 ท่าสุดท้ายในพระราชวัง พาร์ทนี้คือพาร์ทที่ดีที่สุดของทั้งหนังเรื่องเลย",
+      "chars": 91,
+      "sec": 7.6,
+      "highlight_keywords": [
+        "Part 4",
+        "Palace poses 6-10"
+      ],
+      "verdict": null,
+      "keyframe_source": "section card",
+      "prompt_excerpt": null,
+      "pip_window_sec": null,
+      "screen_cue": "Section card: 'Part 4 — Palace, poses 6-10'"
+    },
+    {
+      "id": "P4-01",
+      "section": "POSE",
+      "part": "4",
+      "pose_no": 6,
+      "emotion_tag": "[giggling]",
+      "text_display": "ท่าแรกของพาร์ทสี่ เปิดด้วยมือกับนิ้วบังหน้า แล้วค่อยๆ เผยหน้าออกมาเป็นโคลสอัพ ดูต่อเนื่องกับท่าหันไหล่ปิดท้ายของพาร์ทสามได้แบบน่าเชื่อ นี่คือจุดเชื่อมข้ามพาร์ทที่ดีที่สุดในหนังทั้งเรื่องเลย ให้ Pass",
+      "text_tagged": "[giggling] ท่าแรกของพาร์ทสี่ เปิดด้วยมือกับนิ้วบังหน้า แล้วค่อยๆ เผยหน้าออกมาเป็นโคลสอัพ ดูต่อเนื่องกับท่าหันไหล่ปิดท้ายของพาร์ทสามได้แบบน่าเชื่อ นี่คือจุดเชื่อมข้ามพาร์ทที่ดีที่สุดในหนังทั้งเรื่องเลย ให้ Pass",
+      "chars": 198,
+      "sec": 16.5,
+      "highlight_keywords": [
+        "Intimate Portrait",
+        "best cross-part bridge",
+        "PASS"
+      ],
+      "verdict": "PASS",
+      "keyframe_source": "thumbs (extract 00:00.3 จาก clip4.mp4)",
+      "prompt_excerpt": "[Shot 1] As the hair-motion occlusion from the preceding sequence clears the lens, reveal an extreme close-up on <Subject 1> — one hand rising beside her face with relaxed fingers, maintaining direct eye contact with the lens.",
+      "pip_window_sec": [
+        0.3,
+        2.5
+      ],
+      "screen_cue": "keyframe + prompt-card [Shot 1]"
+    },
+    {
+      "id": "P4-02",
+      "section": "POSE",
+      "part": "4",
+      "pose_no": 7,
+      "emotion_tag": "[thoughtful]",
+      "text_display": "ท่าสอง จากดีเทลผ้าค่อยๆ ถอยกล้องออกไปเป็นภาพเต็มตัว การไล่ระดับลื่นไหลมาก ไม่มีจุดหลุดเลย ให้ Pass",
+      "text_tagged": "[thoughtful] ท่าสอง จากดีเทลผ้าค่อยๆ ถอยกล้องออกไปเป็นภาพเต็มตัว การไล่ระดับลื่นไหลมาก ไม่มีจุดหลุดเลย ให้ Pass",
+      "chars": 98,
+      "sec": 8.2,
+      "highlight_keywords": [
+        "Fabric Detail to Full Figure",
+        "PASS"
+      ],
+      "verdict": "PASS",
+      "keyframe_source": "thumbs (extract 00:02.5 จาก clip4.mp4)",
+      "prompt_excerpt": "[Shot 2] At 00:02.500, her fingertips move toward the edge of her sash where it meets her collarbone; the camera follows the hand downward into a macro-style detail... The camera then Pulls Out steadily while she turns away from the lens.",
+      "pip_window_sec": [
+        2.5,
+        5.5
+      ],
+      "screen_cue": "keyframe + prompt-card [Shot 2]"
+    },
+    {
+      "id": "P4-03",
+      "section": "POSE",
+      "part": "4",
+      "pose_no": 8,
+      "emotion_tag": "[thoughtful]",
+      "text_display": "ท่าสาม Balcony Glance ยืนหันหลังสามส่วนสี่ มองย้อนข้ามไหล่ ราวระเบียงกับแสงทองประกอบ ลงจังหวะตรงสคริปต์เป๊ะเลย ให้ Pass",
+      "text_tagged": "[thoughtful] ท่าสาม Balcony Glance ยืนหันหลังสามส่วนสี่ มองย้อนข้ามไหล่ ราวระเบียงกับแสงทองประกอบ ลงจังหวะตรงสคริปต์เป๊ะเลย ให้ Pass",
+      "chars": 119,
+      "sec": 9.9,
+      "highlight_keywords": [
+        "Balcony Glance",
+        "PASS"
+      ],
+      "verdict": "PASS",
+      "keyframe_source": "thumbs (extract 00:05.5 จาก clip4.mp4)",
+      "prompt_excerpt": "[Shot 3] At 00:05.500, she reaches the palace balcony and settles into a strong rear three-quarter stance, looking back over her shoulder directly into the lens. The camera trucks laterally past her at a matched pace while her eyeline remains locked on the lens throughout the move.",
+      "pip_window_sec": [
+        5.5,
+        7.5
+      ],
+      "screen_cue": "keyframe + prompt-card [Shot 3]"
+    },
+    {
+      "id": "P4-04",
+      "section": "POSE",
+      "part": "4",
+      "pose_no": 9,
+      "emotion_tag": "[excited]",
+      "text_display": "ท่าสี่ Cinematic Approach ฝ่ามือยกขึ้นบังเลนส์ระหว่างที่เดินเข้ามา ตรงจังหวะที่สคริปต์กำหนดไว้พอดิบพอดี ให้ Pass",
+      "text_tagged": "[excited] ท่าสี่ Cinematic Approach ฝ่ามือยกขึ้นบังเลนส์ระหว่างที่เดินเข้ามา ตรงจังหวะที่สคริปต์กำหนดไว้พอดิบพอดี ให้ Pass",
+      "chars": 112,
+      "sec": 9.3,
+      "highlight_keywords": [
+        "Cinematic Approach",
+        "PASS"
+      ],
+      "verdict": "PASS",
+      "keyframe_source": "thumbs (extract 00:07.5 จาก clip4.mp4)",
+      "prompt_excerpt": "[Shot 4] At 00:07.500, as the camera passes her, she takes one controlled step forward; the camera Dollies Out at matched pace... She stops close to the lens and raises her palm toward it until her palm briefly fills the entire frame edge-to-edge.",
+      "pip_window_sec": [
+        7.5,
+        10.5
+      ],
+      "screen_cue": "keyframe + prompt-card [Shot 4]"
+    },
+    {
+      "id": "P4-05",
+      "section": "POSE",
+      "part": "4",
+      "pose_no": 10,
+      "emotion_tag": "[excited]",
+      "text_display": "ท่าสุดท้าย Final Royal Reveal คือช็อต full-body อลังการที่ทั้งหนังรอคอยมาตลอด มีพื้นสะท้อนเงา สถาปัตยกรรมเต็มเฟรม ตัวอยู่กึ่งกลางพอดี นี่คือช็อตที่แข็งแรงที่สุดในทั้งสี่พาร์ทเลย ให้ Pass",
+      "text_tagged": "[excited] ท่าสุดท้าย Final Royal Reveal คือช็อต full-body อลังการที่ทั้งหนังรอคอยมาตลอด มีพื้นสะท้อนเงา สถาปัตยกรรมเต็มเฟรม ตัวอยู่กึ่งกลางพอดี นี่คือช็อตที่แข็งแรงที่สุดในทั้งสี่พาร์ทเลย ให้ Pass",
+      "chars": 186,
+      "sec": 15.5,
+      "highlight_keywords": [
+        "Final Royal Reveal",
+        "strongest shot across all 4 parts",
+        "PASS"
+      ],
+      "verdict": "PASS",
+      "keyframe_source": "thumbs/p4_final_reveal.jpg (00:14.8)",
+      "prompt_excerpt": "[Shot 5] At 00:10.500, using the palm occlusion as the transition, her hand moves away to reveal the final commanding full-body hero pose in the center of the grand hall... The camera Pulls Out rapidly, revealing the enormous architecture and her complete silhouette with her reflection on the marble floor beneath her.",
+      "pip_window_sec": [
+        10.5,
+        15.083
+      ],
+      "screen_cue": "keyframe + prompt-card [Shot 5]; ขยายใหญ่สุดในทั้งวิดีโอ (hero frame)"
+    },
+    {
+      "id": "O01",
+      "section": "OUTRO",
+      "part": null,
+      "pose_no": null,
+      "emotion_tag": "[whispers]",
+      "text_display": "สรุปรวมทั้งหนัง 20 ท่า พาร์ทสี่คือพาร์ทที่แข็งแรงที่สุด ส่วนพาร์ทสามคือจุดที่ต้องเอาไปแก้ต่อเรื่อง cumulative drift... ขอบคุณที่ดูจนจบนะ แล้วเจอกันใหม่",
+      "text_tagged": "[whispers] สรุปรวมทั้งหนัง 20 ท่า พาร์ทสี่คือพาร์ทที่แข็งแรงที่สุด ส่วนพาร์ทสามคือจุดที่ต้องเอาไปแก้ต่อเรื่อง cumulative drift... ขอบคุณที่ดูจนจบนะ แล้วเจอกันใหม่",
+      "chars": 151,
+      "sec": 12.6,
+      "highlight_keywords": [
+        "20/20 poses reviewed",
+        "Part 4 strongest",
+        "Part 3 to fix"
+      ],
+      "verdict": null,
+      "keyframe_source": "end card",
+      "prompt_excerpt": null,
+      "pip_window_sec": null,
+      "screen_cue": "End card สรุปตารางคะแนน 4 พาร์ท (เหมือนตาราง verdict summary ในรายงาน)"
+    }
+  ],
+  "chars_total": 4353,
+  "estimate": {
+    "basis": "ประเมินจาก cps=12 ตัวอักษร/วิ (ภาษาไทยพูดเป็นกันเอง) ไม่ใช่ค่าที่วัดจากเสียงจริง",
+    "speech_sec_total_est": 362.8,
+    "line_count": 27,
+    "note": "ยาวกว่า v1 (~62s) มาก เพราะ v2 อธิบายครบ 20 ท่า+root-cause แทนที่จะสรุปย่อ — ต้องวัดซ้ำด้วย ffprobe หลังเจนเสียงจริง"
+  },
+  "voice": {
+    "model": "elevenlabs_v4",
+    "param": "dialogue",
+    "voice": "mook2",
+    "voice_id": "728a8711-4136-4a85-b864-45d74a376eae",
+    "voice_type": "element",
+    "note": "ยังไม่เจนเสียงจริง — นี่คือ v2 ของสคริปต์ (deep-dive) แทนที่ v1 (60s recap) ตามที่ขอ"
+  },
+  "duration_measured": {
+    "speech_sec": null,
+    "lines": null,
+    "note": "ยังไม่มีการเจนเสียง จึงยังไม่มีค่าที่วัดจริง"
+  },
+  "not_checked": [
+    "sec ทุกบรรทัดเป็นค่าประเมินจาก cps เท่านั้น ยังไม่ได้เจน/ฟังเสียงจริง",
+    "keyframe ที่ระบุ 'extract 00:XX.X จาก clipN.mp4' ยังไม่ได้ extract จริงด้วย ffmpeg — มีแค่ 8 ไฟล์ thumbs/ ที่มีอยู่แล้วจากตอนทำรายงาน ที่เหลือต้องสร้างใหม่",
+    "prompt_excerpt ที่ยกมาเป็น verbatim จาก part1-4-prompt.md จริง แต่ยังไม่ได้ตัดสั้น/จัดฟอร์แมตให้พอดีกับพื้นที่ prompt-card บนจอ (ข้อความยาวกว่าที่แสดงพร้อมกันได้ในบางท่า)",
+    "scene_change_strip ยังเป็นไอเดีย ยังไม่ได้ดึงข้อมูล raw scene-change score array จริงจากรายงานมาทำ progress bar จริง",
+    "ยังไม่ได้อ่าน narrator_poses.md, prompts_42_v2.txt, youtube_metadata_v1.md, build_cut.py, tools/gen_timeline.py, remotion/src/Layout4.tsx, Layout5.tsx, Thumbs.tsx, และ CLAUDE.md ของ artcraft_stack_design",
+    "emotion tag ใช้ชุดที่ยืนยันกับ ElevenLabs official doc แล้ว (ดู skill elevenlabs-audio-tags) แต่ [thoughtful] มาจาก enhancer-prompt 'Directions' list ไม่ใช่ลิสต์หลัก voice-related ของ v4 — ควรทดสอบเสียงจริงก่อนใช้งานจริง",
+    "ไม่มีคลิปอ้างอิง iimate24 ให้ดูสไตล์ตัดต่อ (เจ้าของยืนยันแล้วว่าไม่มี) จึงออกแบบ layout เองจากหลักการ recap/QA video ทั่วไป"
+  ]
+}
